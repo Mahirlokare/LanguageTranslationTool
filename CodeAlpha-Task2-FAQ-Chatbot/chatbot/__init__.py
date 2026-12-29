@@ -1,1 +1,0 @@
-"""Askwise FAQ chatbot package."""
