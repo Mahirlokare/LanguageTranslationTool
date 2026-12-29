@@ -63,15 +63,17 @@ with right:
             st.caption("Translation output")
 
 st.write("")
-translate_col, clear_col, _ = st.columns([1.35, 1, 2.2])
-with translate_col: translate_clicked = st.button("Translate text", type="primary", use_container_width=True)
-with clear_col: clear_clicked = st.button("Clear workspace", use_container_width=True)
-if clear_clicked:
+def clear_workspace() -> None:
+    """Reset result and input before Streamlit instantiates the widgets again."""
     st.session_state.translation_result = ""
     st.session_state.last_source_name = ""
     st.session_state.last_target_name = ""
     st.session_state.source_text = ""
-    st.rerun()
+
+
+translate_col, clear_col, _ = st.columns([1.35, 1, 2.2])
+with translate_col: translate_clicked = st.button("Translate text", type="primary", use_container_width=True)
+with clear_col: st.button("Clear workspace", use_container_width=True, on_click=clear_workspace)
 if translate_clicked:
     if not source_text.strip(): st.warning("Add some text first, then try translating again.")
     else:
